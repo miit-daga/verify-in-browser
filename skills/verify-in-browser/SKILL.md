@@ -39,7 +39,7 @@ skill comes from a plugin, an update replaces the folder, so the script prints `
 installed` again: run the same install line and continue.
 
 The script uses the installed Google Chrome, then Microsoft Edge, then a Playwright Chromium. With none of them
-installed: `npx playwright-core install chromium`. Needs Node 18 or newer.
+installed: `npx playwright-core install chromium`. Needs Node 20 or newer.
 
 ## 3. Start the app
 

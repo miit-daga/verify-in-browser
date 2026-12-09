@@ -26,7 +26,7 @@ claude plugin install verify-in-browser@verify-in-browser
 Then restart the session. To get updates later: `claude plugin marketplace update verify-in-browser`, then
 `claude plugin update verify-in-browser@verify-in-browser`.
 
-Needs Node 18 or newer and Google Chrome (Edge also works). On its first run the skill installs its one dependency,
+Needs Node 20 or newer and Google Chrome (Edge also works). On its first run the skill installs its one dependency,
 `playwright-core` (about 14 MB, no browser download), into its own `scripts` folder.
 
 Without the plugin system: copy `skills/verify-in-browser/` into `~/.claude/skills/` and run

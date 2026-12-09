@@ -46,7 +46,7 @@ installed: `npx playwright-core install chromium`. Needs Node 20 or newer.
 1. Find the project's dev command (`package.json` scripts, the README, the contributing guide): `npm run dev`,
    `pnpm dev`, `rails s`, `python manage.py runserver`, and so on.
 2. If it is already running (`curl -sI http://localhost:<port>` answers), use it and leave it running.
-3. Otherwise start it in the background and wait until it answers:
+3. Otherwise start it in the background and wait until it answers (bash; PowerShell in section 11):
 
        for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3000 && break; sleep 1; done
 
@@ -208,7 +208,7 @@ into by hand:
    the default profile anyway).
 2. Sign in once by hand: start Chrome with only `--user-data-dir="$HOME/chrome-verify"` (no debugging port, because
    Google refuses sign-in in a window controlled by automation), sign in, then quit it.
-3. Start it for checks (macOS; on Linux run `google-chrome` with the same flags):
+3. Start it for checks (macOS shown; Linux and Windows commands are in section 11):
 
        open -na "Google Chrome" --args --user-data-dir="$HOME/chrome-verify" --remote-debugging-port=9222 --no-first-run
        for i in $(seq 1 10); do curl -s localhost:9222/json/version >/dev/null && break; sleep 1; done
@@ -221,7 +221,40 @@ If attaching fails with "Browser context management is not supported", Chrome ha
 with the `curl -X PUT .../json/new?about:blank` line above and rerun. Never read, export or print that profile's
 cookies or tokens.
 
-## 11. Troubleshooting
+## 11. Linux and Windows (not yet tested)
+
+The script is plain Node and Playwright, so it should work the same on all three systems. Only the shell commands
+around it differ. These have not been tested yet: if something fails, report it in the hand-off rather than guessing.
+
+**Linux**
+- Chrome: install Google Chrome (`google-chrome`), or use a Playwright Chromium with its system libraries:
+  `npx playwright-core install --with-deps chromium` (needs sudo).
+- Servers and CI without a display: the default headless mode works. `--headed` needs a display (or `xvfb-run node $V ...`).
+- `--cdp` (section 10):
+
+      google-chrome --user-data-dir="$HOME/chrome-verify" --remote-debugging-port=9222 --no-first-run &
+
+- Everything else in this file (bash loops, `curl`) works as written.
+
+**Windows (PowerShell)**
+- Set the script path: `$V = "<skill folder>\scripts\verify.mjs"`, then `node $V check http://localhost:3000/`.
+- Wait for the app (section 3):
+
+      for ($i = 0; $i -lt 60; $i++) { try { Invoke-WebRequest http://localhost:3000 -UseBasicParsing -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep 1 } }
+
+- Setup check (section 2): `node $V doctor; if ($LASTEXITCODE -ne 0) { npm install --prefix "<skill folder>\scripts" --no-audit --no-fund; node $V doctor }`
+- Secrets for flows: `$env:TEST_PASSWORD = "..."` in the same PowerShell window, then run the flow. The `"$env:NAME"`
+  text inside a flow file is this script's own syntax, read the same way on every system.
+- `--ignore` patterns: use single quotes (`--ignore 'webpack-hmr'`) so PowerShell leaves them alone.
+- `--cdp` (section 10):
+
+      & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --user-data-dir="$env:USERPROFILE\chrome-verify" --remote-debugging-port=9222 --no-first-run
+      Invoke-RestMethod -Method Put "http://localhost:9222/json/new?about:blank" | Out-Null
+
+- Use `curl.exe`, not `curl`, if you copy a bash `curl` line (in PowerShell, `curl` is an alias for Invoke-WebRequest).
+- Screenshots and reports go to `%TEMP%\verify-in-browser-*` by default.
+
+## 12. Troubleshooting
 
 | Symptom | Fix |
 |---|---|

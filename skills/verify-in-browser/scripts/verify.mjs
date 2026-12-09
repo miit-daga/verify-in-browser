@@ -26,6 +26,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 function fail(code, msg) { console.error(msg); process.exit(code); }
 function usage(code) {
@@ -59,7 +60,7 @@ try { IGNORE = flags.ignore.map(r => new RegExp(r, "i")); } catch (e) { fail(5, 
 
 let chromium;
 try { ({ chromium } = await import("playwright-core")); }
-catch { fail(2, `SETUP: playwright-core is not installed. Run once: npm install --prefix "${path.dirname(new URL(import.meta.url).pathname)}"`); }
+catch { fail(2, `SETUP: playwright-core is not installed. Run once: npm install --prefix "${path.dirname(fileURLToPath(import.meta.url))}"`); }
 
 // ---------- helpers ----------
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);

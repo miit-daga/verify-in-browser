@@ -29,6 +29,9 @@ Then restart the session. To get updates later: `claude plugin marketplace updat
 Needs Node 20 or newer and Google Chrome (Edge also works). On its first run the skill installs its one dependency,
 `playwright-core` (about 14 MB, no browser download), into its own `scripts` folder.
 
+Tested on macOS. Linux and Windows (PowerShell) commands are in `skills/verify-in-browser/SKILL.md`, section 11;
+they have not been tested yet.
+
 Without the plugin system: copy `skills/verify-in-browser/` into `~/.claude/skills/` and run
 `npm install --prefix ~/.claude/skills/verify-in-browser/scripts`.
 

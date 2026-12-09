@@ -272,7 +272,9 @@ function resolveValue(v, where) {
   secretValues.add(val);
   return val;
 }
-const mask = s => { let o = String(s); for (const v of secretValues) if (v) o = o.split(v).join("***"); return o; };
+// Values under 4 characters are not replaced in free text (masking "x" would garble every message); real secrets are longer.
+// Steps that type a secret always show "***" whatever its length.
+const mask = s => { let o = String(s); for (const v of secretValues) if (v && v.length >= 4) o = o.split(v).join("***"); return o; };
 
 function target(page, t, where) {
   if (typeof t === "string") return page.locator(t);

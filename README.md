@@ -1,37 +1,50 @@
 # verify-in-browser
 
-A skill that checks a web change in a real Chrome before it goes to review. It loads the changed pages (desktop and
-mobile), clicks through the changed behaviour from a short JSON flow, and reports console errors, uncaught exceptions,
-failed requests, broken images and horizontal overflow, with a screenshot and an accessibility tree for every page.
-Problems get fixed before review, and the PR gets a short "Browser check" note saying what was and was not covered.
+A plugin with one skill, `verify-in-browser`, that checks a web change in a real Chrome before it goes to review. It
+loads the changed pages (desktop and mobile), clicks through the changed behaviour from a short JSON flow, and reports
+console errors, uncaught exceptions, failed requests, broken images and horizontal overflow, with a screenshot and an
+accessibility tree for every page. Problems get fixed before review, and the PR gets a short "Browser check" note
+saying what was and was not covered.
 
 It is a first layer of checks, not a replacement for QA or human review.
 
 ## Install
 
-1. Clone it into your skills directory, for every project:
+In one step (Claude Code 2.1.275 or later):
 
-       git clone https://github.com/miit-daga/verify-in-browser ~/.claude/skills/verify-in-browser
+```
+/plugin install verify-in-browser --marketplace miit-daga/verify-in-browser
+```
 
-   or into `.claude/skills/verify-in-browser/` inside one repo to share it with that repo's team.
-2. Install the one dependency (`playwright-core`, about 14 MB, no browser download):
+Or in two steps, from the terminal:
 
-       npm install --prefix ~/.claude/skills/verify-in-browser/scripts
+```
+claude plugin marketplace add miit-daga/verify-in-browser
+claude plugin install verify-in-browser@verify-in-browser
+```
 
-3. Have Google Chrome installed (Edge also works). Node 18 or newer.
+Then restart the session. To get updates later: `claude plugin marketplace update verify-in-browser`, then
+`claude plugin update verify-in-browser@verify-in-browser`.
 
-To update later: `git -C ~/.claude/skills/verify-in-browser pull`.
+Needs Node 18 or newer and Google Chrome (Edge also works). On its first run the skill installs its one dependency,
+`playwright-core` (about 14 MB, no browser download), into its own `scripts` folder.
 
-It then runs on its own after UI changes, or on request ("check it in the browser", `/verify-in-browser`).
+Without the plugin system: copy `skills/verify-in-browser/` into `~/.claude/skills/` and run
+`npm install --prefix ~/.claude/skills/verify-in-browser/scripts`.
 
-## Try it by hand
+## Use
 
-    V=~/.claude/skills/verify-in-browser/scripts/verify.mjs
-    node $V check http://localhost:3000/ --viewport both
-    node $V flow ~/.claude/skills/verify-in-browser/examples/add-item.flow.json
+It runs on its own after UI changes, or on request ("check it in the browser", "click through it",
+`/verify-in-browser`). Start the app first; the skill tells you when nothing answers at the URL.
 
-`node $V --help` lists every option. Exit code 0 means PASS and 1 means issues were found. The other codes are
-explained in `SKILL.md`.
+By hand, from the skill folder:
+
+    node scripts/verify.mjs check http://localhost:3000/ --viewport both
+    node scripts/verify.mjs check http://localhost:3000/ --scroll        # long pages whose sections appear on scroll
+    node scripts/verify.mjs flow examples/add-item.flow.json
+
+`node scripts/verify.mjs --help` lists every option. Exit code 0 means PASS and 1 means issues were found. The other
+codes are explained in `skills/verify-in-browser/SKILL.md`.
 
 ## Safety defaults
 
@@ -42,3 +55,7 @@ explained in `SKILL.md`.
   `SKILL.md`, section 10 (`--cdp`).
 - Secrets go in flows as `"$env:NAME"` and are masked in the output and the report.
 - Screenshots and reports go to a temp folder, not the repo.
+
+## License
+
+MIT

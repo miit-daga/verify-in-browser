@@ -25,15 +25,21 @@ cookies, no extensions, nobody's everyday Chrome) and closes it at the end.
 - **If the app cannot run locally** (missing secrets, services you cannot start), do not invent a result. Say in the
   hand-off that the browser check was not run, and why.
 
-## 2. One-time setup
+## 2. Setup (first run, and after each plugin update)
 
-    npm install --prefix <skill folder>/scripts
+`<skill folder>` below is the folder this SKILL.md is in (the skill's base directory, shown when the skill loads).
 
-This installs `playwright-core` only (about 14 MB, no browser download). The script uses the installed Google Chrome,
-then Microsoft Edge, then a Playwright Chromium. With none of them installed: `npx playwright-core install chromium`.
-Needs Node 18 or newer.
+    V=<skill folder>/scripts/verify.mjs
+    node $V doctor || { npm install --prefix <skill folder>/scripts --no-audit --no-fund && node $V doctor; }
 
-In the commands below, `V=<skill folder>/scripts/verify.mjs`.
+`doctor` prints `OK: node ..., playwright-core ..., browser ...` once the dependency is in place and a browser starts.
+
+The install adds `playwright-core` only (about 14 MB, no browser download), pinned by `package-lock.json`. When the
+skill comes from a plugin, an update replaces the folder, so the script prints `SETUP: playwright-core is not
+installed` again: run the same install line and continue.
+
+The script uses the installed Google Chrome, then Microsoft Edge, then a Playwright Chromium. With none of them
+installed: `npx playwright-core install chromium`. Needs Node 18 or newer.
 
 ## 3. Start the app
 
@@ -219,7 +225,7 @@ cookies or tokens.
 
 | Symptom | Fix |
 |---|---|
-| `SETUP: playwright-core is not installed` | `npm install --prefix <skill folder>/scripts` |
+| `SETUP: playwright-core is not installed` | `npm install --prefix <skill folder>/scripts`, then `node $V doctor` |
 | `BROWSER: could not start Chrome...` | Install Google Chrome, or `npx playwright-core install chromium` |
 | `APP_NOT_REACHABLE` | The dev server is not up yet or uses another port. Check its log, wait, rerun. |
 | Every page reports the same websocket or HMR error | Dev-server noise: one `--ignore` per pattern (`--ignore 'webpack-hmr' --ignore 'ws://localhost'`), and list them in the hand-off |

@@ -4,6 +4,7 @@
 //
 //   node verify.mjs check <url> [<url> ...]    load each page and report problems
 //   node verify.mjs flow <flow.json>          run the steps of a flow file (see ../examples/)
+//   node verify.mjs doctor                    check the setup: dependency installed and a browser starts
 //
 // Options:
 //   --viewport desktop|mobile|both   desktop 1366x900, mobile 390x844 (default desktop)
@@ -97,11 +98,11 @@ function viewportsFrom(v) {
   return [s];
 }
 
-const OUT = flags.out ? path.resolve(flags.out) : fs.mkdtempSync(path.join(os.tmpdir(), "verify-in-browser-"));
-fs.mkdirSync(OUT, { recursive: true });
+const OUT = cmd === "doctor" ? null : flags.out ? path.resolve(flags.out) : fs.mkdtempSync(path.join(os.tmpdir(), "verify-in-browser-"));
+if (OUT) fs.mkdirSync(OUT, { recursive: true });
 
 // ---------- browser ----------
-let browser, attached = false;
+let browser, attached = false, launchedWith = "";
 async function openBrowser() {
   if (flags.cdp) {
     try { browser = await chromium.connectOverCDP(flags.cdp, { timeout: 10000 }); attached = true; return; }
@@ -111,7 +112,7 @@ async function openBrowser() {
   }
   let last;
   for (const opt of [{ channel: "chrome" }, { channel: "msedge" }, {}]) {
-    try { browser = await chromium.launch({ ...opt, headless: !flags.headed }); return; } catch (e) { last = e; }
+    try { browser = await chromium.launch({ ...opt, headless: !flags.headed }); launchedWith = opt.channel || "playwright chromium"; return; } catch (e) { last = e; }
   }
   fail(2, `BROWSER: could not start Chrome, Edge or a Playwright Chromium (${short(last)}). Install Google Chrome, or run: npx playwright-core install chromium`);
 }
@@ -367,6 +368,13 @@ async function runStep(page, s) {
 const report = [];
 let exit = 0;
 const closers = [];
+if (cmd === "doctor") {
+  await openBrowser();
+  const pw = JSON.parse(fs.readFileSync(new URL("./node_modules/playwright-core/package.json", import.meta.url), "utf8")).version;
+  console.log(`OK: node ${process.version}, playwright-core ${pw}, browser ${browser.version()} (${attached ? "attached via --cdp" : launchedWith}${flags.headed ? ", headed" : ""})`);
+  await browser.close().catch(() => {});
+  process.exit(0);
+}
 try {
   if (cmd === "check") {
     if (!pos.length) usage(5);

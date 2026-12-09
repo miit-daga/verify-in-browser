@@ -1,0 +1,24 @@
+{
+  "name": "verify-in-browser",
+  "displayName": "Verify in Browser",
+  "version": "1.0.0",
+  "description": "Check a web change in a real Chrome before review: loads the changed pages on desktop and mobile, clicks through the changed behaviour from a short JSON flow, and reports console errors, uncaught exceptions, failed requests, broken images and horizontal overflow, with screenshots. Local-only and read-only toward remote hosts by default.",
+  "author": {
+    "name": "Miit Daga",
+    "url": "https://github.com/miit-daga"
+  },
+  "homepage": "https://github.com/miit-daga/verify-in-browser",
+  "repository": "https://github.com/miit-daga/verify-in-browser",
+  "license": "MIT",
+  "keywords": [
+    "browser",
+    "chrome",
+    "console-errors",
+    "e2e",
+    "playwright",
+    "screenshots",
+    "smoke-test",
+    "ui-testing",
+    "verification"
+  ]
+}

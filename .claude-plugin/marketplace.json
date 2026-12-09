@@ -9,7 +9,7 @@
     {
       "name": "verify-in-browser",
       "source": "./",
-      "description": "Check a web change in a real Chrome before review: changed pages on desktop and mobile, a short click-through, console errors, failed requests, broken images, screenshots",
+      "description": "Control a real Chrome from the terminal without a browser extension: step-by-step sessions, signed-in profile, page reading, screenshots, error checks, scripted click-throughs",
       "category": "development"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "name": "verify-in-browser",
   "displayName": "Verify in Browser",
-  "version": "1.0.0",
-  "description": "Check a web change in a real Chrome before review: loads the changed pages on desktop and mobile, clicks through the changed behaviour from a short JSON flow, and reports console errors, uncaught exceptions, failed requests, broken images and horizontal overflow, with screenshots. Local-only and read-only toward remote hosts by default.",
+  "version": "2.0.0",
+  "description": "Control a real Chrome from the terminal without a browser extension: step-by-step sessions (go, snap, click, fill, read, shot) in a profile a person signs into once, page reading after JavaScript, screenshots, and checks for console errors, failed requests and broken images, plus scripted click-throughs. Read-only toward other sites by default; sign-ins and CAPTCHAs are left to a person.",
   "author": {
     "name": "Miit Daga",
     "url": "https://github.com/miit-daga"
@@ -12,13 +12,17 @@
   "license": "MIT",
   "keywords": [
     "browser",
+    "browser-automation",
     "chrome",
+    "chrome-profile",
     "console-errors",
     "e2e",
+    "headless",
     "playwright",
     "screenshots",
     "smoke-test",
     "ui-testing",
-    "verification"
+    "verification",
+    "read-only"
   ]
 }

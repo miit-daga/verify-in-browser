@@ -1,0 +1,8 @@
+{
+  "name": "verify-in-browser-scripts",
+  "private": true,
+  "description": "Browser check used by the verify-in-browser skill",
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

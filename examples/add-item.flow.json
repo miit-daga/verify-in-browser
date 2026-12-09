@@ -1,0 +1,20 @@
+{
+  "name": "sign in and add an item",
+  "start": "http://localhost:3000/login",
+  "viewport": "desktop",
+  "steps": [
+    { "fill": { "label": "Email" }, "value": "$env:TEST_USER_EMAIL" },
+    { "fill": { "label": "Password" }, "value": "$env:TEST_USER_PASSWORD" },
+    { "click": { "role": "button", "name": "Sign in" } },
+    { "expectUrl": "/dashboard" },
+    { "goto": "/items" },
+    { "click": { "role": "button", "name": "Add item" } },
+    { "expectText": "Name is required" },
+    { "fill": { "label": "Name" }, "value": "Test item" },
+    { "click": { "role": "button", "name": "Save" } },
+    { "expectText": "Test item", "in": { "role": "table" } },
+    { "reload": true },
+    { "expectText": "Test item", "in": { "role": "table" } },
+    { "screenshot": "items after reload" }
+  ]
+}
